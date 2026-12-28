@@ -10,7 +10,11 @@
 [![Kodas: MIT](https://img.shields.io/badge/kodas-MIT-5B2BFF)](LICENSE)
 [![Klausimai: CC BY 4.0](https://img.shields.io/badge/klausimai-CC_BY_4.0-F0085F)](https://creativecommons.org/licenses/by/4.0/deed.lt)
 
-### [▶ Žaisti](https://galvadauzis.ranonis.lt) &nbsp;·&nbsp; [🖨 Atsakymų lapas](https://galvadauzis.ranonis.lt/atsakymu_lapas.pdf)
+<a href="https://galvadauzis.ranonis.lt"><img src="docs/mygtukas-zaisti.svg" alt="Žaisti" height="60"></a>
+&nbsp;
+<a href="https://galvadauzis.ranonis.lt/atsakymu_lapas.pdf"><img src="docs/mygtukas-lapas.svg" alt="Atsakymų lapas" height="60"></a>
+
+[Turai](#turai) · [Kaip žaisti](#kaip-žaisti) · [Skaidrės](#ką-moka-skaidrės) · [Savo versija](#savo-versija) · [Kūrėjams](#kūrėjams) · [Licencijos](#licencijos)
 
 </div>
 
@@ -19,24 +23,27 @@
 
 ## Turai
 
-| | Turas | Kas laukia |
-|:-:|---|---|
-| 1 | **Apšilimas** | Labai trumpi ir lengvi klausimai |
-| 2 | **Ar žinojai?** | Bendros žinios, papasakotos istorijomis |
-| 3 | **Grandinėlė** | Kiekvienas atsakymas nuo ankstesnio skiriasi viena raide |
-| 4 | **Lietuviškas turas** | Lietuvos istorija, kultūra ir žmonės |
-| 5 | **Skaičių turas** | Skaičius slypi atsakyme |
-| 6 | **Muzikinis turas** | Klausimai su muzikinėmis užuominomis |
-
-Kiekviename ture yra 10 klausimų po 1 tašką.
+6 turai, kiekviename – 10 klausimų po 1 tašką.
 
 <table>
 <tr>
-<td width="33%"><img src="docs/turai.webp" alt="Šešių turų skaidrė"></td>
-<td width="33%"><img src="docs/grandinele.webp" alt="Grandinėlės turo pradžia"></td>
-<td width="33%"><img src="docs/muzika.webp" alt="Muzikinio turo pradžia"></td>
+<td width="33%" valign="top"><img src="docs/turas-1.webp" alt="1 turo skaidrė"><br><b>1. Apšilimas</b><br>Labai trumpi ir lengvi klausimai</td>
+<td width="33%" valign="top"><img src="docs/turas-2.webp" alt="2 turo skaidrė"><br><b>2. Ar žinojai?</b><br>Bendros žinios, papasakotos istorijomis</td>
+<td width="33%" valign="top"><img src="docs/turas-3.webp" alt="3 turo skaidrė"><br><b>3. Grandinėlė</b><br>Kiekvienas atsakymas nuo ankstesnio skiriasi viena raide</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/turas-4.webp" alt="4 turo skaidrė"><br><b>4. Lietuviškas turas</b><br>Lietuvos istorija, kultūra ir žmonės</td>
+<td width="33%" valign="top"><img src="docs/turas-5.webp" alt="5 turo skaidrė"><br><b>5. Skaičių turas</b><br>Skaičius slypi atsakyme</td>
+<td width="33%" valign="top"><img src="docs/turas-6.webp" alt="6 turo skaidrė"><br><b>6. Muzikinis turas</b><br>Klausimai su muzikinėmis užuominomis</td>
 </tr>
 </table>
+
+## Kaip žaisti
+
+1. **Pasiruoškite.** Pasidalykite į komandas ir atspausdinkite [atsakymų lapus](https://galvadauzis.ranonis.lt/atsakymu_lapas.pdf).
+2. **Įjunkite.** Atidarykite [skaidres](https://galvadauzis.ranonis.lt) dideliame ekrane ir įjunkite garsą.
+3. **Žaiskite.** Pirmas paspaudimas paleidžia 60 sekundžių laikmatį, antras atidaro kitą klausimą. Telefonai lieka kišenėse.
+4. **Tikrinkite.** Atsakymai rodomi pasibaigus visam turui. Daugiausia taškų surinkusi komanda laimi.
 
 ## Ką moka skaidrės
 
@@ -90,13 +97,13 @@ Tada atidaryk <http://localhost:8000>. Šakoje `main` pakeistas `public/` turiny
 
 - **Memai** (`public/img/`, matomi ir `docs/`): teisės priklauso jų autoriams.
 - **Foninė muzika** (`public/audio/`): „Lobby Time“, „BossaBossa“, „Local Forecast - Slower“, „Easy Lemon“, „Cool Vibes“, Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Įrašai perkoduoti.
-- **Šriftai** (`public/fonts/`): Anton, Bangers, Bungee, Dela Gothic One, Jersey 10, Rubik, Rubik Mono One, Titan One iš „Google Fonts“, [SIL Open Font License 1.1](https://openfontlicense.org).
+- **Šriftai** (`public/fonts/`, „Titan One“ įterptas ir į `docs/*.svg`): Anton, Bangers, Bungee, Dela Gothic One, Jersey 10, Rubik, Rubik Mono One, Titan One iš „Google Fonts“, [SIL Open Font License 1.1](https://openfontlicense.org).
 - **Muzikinio turo ištraukos:** transliuojamos iš „Apple“, saugykloje jų nėra.
 
 </details>
 
 <div align="center">
 
-Sukūrė **Pijus Ranonis**
+<a href="https://galvadauzis.ranonis.lt"><img src="docs/parasas.svg" alt="Galvadaužis. Sukūrė Pijus Ranonis" width="100%"></a>
 
 </div>
