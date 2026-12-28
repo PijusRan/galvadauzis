@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pateikti rezultatą – Galvadaužis</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="puslapis.css">
+</head>
+<body>
+<header class="low"><div class="wrap"><h1>Pateikti rezultatą</h1></div></header>
+<main class="wrap"><p id="info">Rezultatų pateikimas dar neatidarytas. Užsirašykite taškus ir sugrįžkite vėliau.</p><div class="btns"><a class="btn" href="lyderiai.html">Lyderių lentelė</a></div></main>
+<script src="config.js"></script>
+<script>
+const f = window.NUSTATYMAI?.forma;
+if (f) { const i = document.querySelector('#info'), a = document.createElement('a'); a.href = f; a.textContent = 'Atidaryti formą'; i.replaceChildren(a); location.replace(f); }
+</script>
+</body>
+</html>

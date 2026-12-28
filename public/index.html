@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galvadaužis – protmūšis draugams</title>
+<meta name="description" content="Nemokamas lietuviškas protmūšis: 6 turai, 60 klausimų. Suburkite komandas, žaiskite ir palyginkite rezultatus.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galvadaužis – protmūšis draugams">
+<meta property="og:description" content="6 turai, 60 klausimų, 60 taškų. Suburkite komandas ir žaiskite.">
+<meta property="og:url" content="https://galvadauzis.ranonis.lt/">
+<meta property="og:image" content="https://galvadauzis.ranonis.lt/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="puslapis.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1 class="logo" aria-label="Galvadaužis"></h1>
+<p class="lead">Nemokamas protmūšis draugams, šeimai ar kolegoms: 6 turai, 60 klausimų, 60 taškų.</p>
+<div class="btns"><a class="btn main" href="zaisti.html">Pradėti</a><a class="btn" href="atsakymu_lapas.pdf" target="_blank">Atsakymų lapas</a><a class="btn" href="lyderiai.html">Lyderių lentelė</a></div>
+</div></header>
+<main class="wrap">
+<h2>Kaip žaisti</h2>
+<ol>
+<li>Pasidalykite į komandas ir kiekvienai <a href="atsakymu_lapas.pdf" target="_blank">atspausdinkite atsakymų lapą</a>. Tiks ir paprastas popierius.</li>
+<li>Atidarykite skaidres dideliame ekrane ir įjunkite garsą. Muzikiniam turui reikia interneto.</li>
+<li>Pirmas paspaudimas paleidžia 60 sekundžių laikmatį, antras atidaro kitą klausimą.</li>
+<li>Atsakymai rodomi pasibaigus visam turui. Už teisingą atsakymą skiriamas 1 taškas.</li>
+<li>Žaiskite be telefonų ir interneto paieškos.</li>
+<li>Pabaigoje sudėkite taškus ir <a href="pateikti.html">pateikite rezultatą</a>.</li>
+</ol>
+<h2>Turai</h2>
+<ul class="rounds">
+<li><b>1</b>Apšilimas</li><li><b>2</b>Ar žinojai?</li><li><b>3</b>Grandinėlė</li><li><b>4</b>Lietuviškas turas</li><li><b>5</b>Skaičių turas</li><li><b>6</b>Muzikinis turas</li>
+</ul>
+<h2>Vedėjui</h2>
+<ul>
+<li><kbd>V</kbd> atidaro vedėjo langą su atsakymais ir paaiškinimais. Laikykite jį kitame ekrane, kad nematytų komandos.</li>
+<li><kbd>E</kbd> įjungia redagavimą: galite keisti klausimus, atsakymus ir paveikslėlius. Pakeitimai lieka tik jūsų naršyklėje.</li>
+<li><kbd>Ctrl</kbd> + <kbd>S</kbd> įrašo jūsų versiją į vieną failą.</li>
+<li><kbd>F</kbd> įjungia visą ekraną, <kbd>O</kbd> parodo visas skaidres, <kbd>M</kbd> išjungia muziką.</li>
+</ul>
+<p style="margin-top:14px">Į lyderių lentelę siųskite tik nepakeisto protmūšio rezultatus.</p>
+</main>
+<footer><div class="wrap">
+<p>Foninė muzika: „Lobby Time“, „BossaBossa“, „Local Forecast - Slower“, „Easy Lemon“, „Cool Vibes“ – Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, perkoduota.</p>
+<p>Muzikinio turo ištraukos – „Apple Music“. Memų teisės priklauso jų autoriams.</p>
+</div></footer>
+<script>
+const c = [['#1FA2FF', '#fff'], ['#FFD60A', '#14110F'], ['#19E6FF', '#14110F'], ['#fff', '#C40E29'], ['#C6FF3D', '#5B2BFF'], ['#14110F', '#FF5C9A']];
+document.querySelector('.logo').innerHTML = [...'GALVADAUŽIS'].map((l, i) => `<span aria-hidden="true" style="background:${c[i % 6][0]};color:${c[i % 6][1]};--r:${[-7, 5, -3, 8, -6, 4][i % 6]}deg">${l}</span>`).join('');
+</script>
+</body>
+</html>
