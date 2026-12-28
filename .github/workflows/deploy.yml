@@ -1,0 +1,21 @@
+name: Publikuoti svetainę
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # 4.40.0 tyčia: naujesnės versijos „Pages“ komandas gali nukreipti į „Workers“
+      - run: npx --yes wrangler@4.40.0 pages deploy public --project-name galvadauzis --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
