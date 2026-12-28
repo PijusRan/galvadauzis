@@ -1202,10 +1202,7 @@ dialog .row b{min-width:230px;font-weight:600}dialog .cur{background:var(--pink)
 .tm.end{background:#E3151F}.tm.end circle{stroke:none}.tm.end b{color:#fff}
 @keyframes tick{50%{transform:scale(1.07)}}
 .edit .tm{opacity:.35;pointer-events:none}
-/* pabaigos mygtukai, telefono užuomina */
-.fin{position:absolute;left:0;right:0;bottom:36px;z-index:8;display:flex;justify-content:center;gap:28px}
-.fin a{font:400 44px/1 "Titan One";text-decoration:none;color:var(--ink);background:var(--lime);border:6px solid var(--ink);border-radius:20px;padding:22px 38px;box-shadow:0 8px 0 var(--ink)}
-.fin a+a{background:#fff}
+/* telefono užuomina */
 .credit a{color:inherit}
 html{overflow:hidden}body{position:fixed;inset:0;overflow:hidden}   /* kad telefonas neišplėstų puslapio iki skaidrės pločio */
 @media (max-width:950px){#ui{box-sizing:border-box;width:100%;max-width:100%;flex-wrap:wrap;justify-content:center}}
@@ -1254,7 +1251,7 @@ const SRC = '<!doctype html>\n' + document.documentElement.outerHTML;   // pradi
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RAW = $('#klausimai').textContent, LIP = JSON.parse($('#lipdukai').textContent);
 let D = JSON.parse(RAW);
-const SITE = location.protocol.startsWith('http') ? '' : 'https://galvadauzis.ranonis.lt/';   // iš įrašytos kopijos nuorodos veda į svetainę
+const hosted = location.protocol.startsWith('http');   // svetainėje, o ne įrašytoje kopijoje
 const stage = $('#stage'), INK = '#14110F', W = 1920, H = 1080, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const C = { yellow: '#FFD60A', amber: '#FFBE0B', pink: '#F0085F', orange: '#FF4B1F', green: '#0B6B3A', lime: '#C6FF3D', violet: '#5B2BFF', cyan: '#19E6FF', red: '#D00F2B' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1349,7 +1346,7 @@ const T = {
   a: (r, s) => { const p = `rounds.${s.r}.q.${s.i}.`, q = r.q[s.i], ch = r.world === 'grandinele' && !edit && [...q.answer].length < 9 && !/\s/.test(q.answer), pr = r.q[s.i - 1]?.answer;
     return bg(r.world, 'a') + num(r.world, s.i + 1) + `<div class="tag">${F(p + (q.tag || r.world !== 'apsilimas' ? 'tag' : 'ask'), '', 'Trumpa užuomina', 'span')}</div>` + (ch ? `${pr ? tile(pr, null, 'prev') : ''}<div class="slab plain"></div>${tile(q.answer, pr, 'big')}` : `<div class="slab"><div class="q disp">?</div>${F(p + 'answer', 'ans disp', 'ATSAKYMAS')}</div>`) + `<div class="more">${opt(p + 'sub', 'sub', 'Patikslinimas (nebūtina)')}${opt(p + 'expl', 'expl', 'Paaiškinimas (nebūtina)')}${q.play || (edit && r.world === 'muzika') ? `<div class="was">♫ ${F(p + 'play', '', 'Užuominos kūrinys: atlikėjas – pavadinimas', 'span')}</div>` : ''}</div>${q.play ? `<div class="src">${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">Visas kūrinys „YouTube“ ↗</a>` : ''}<a href="${esc(q.apple || 'https://music.apple.com')}" target="_blank" rel="noopener">Ištrauka: „Apple Music“ ↗</a>${q.ans ? `<a href="${esc(q.ans.apple)}" target="_blank" rel="noopener">Dabar skamba: ${esc(q.ans.play)} ↗</a>` : ''}</div>` : ''}`; },
   chain: (r, s) => bg(r.world, 'a') + `<div class="chainT">${r.q.map((q, i) => tile(q.answer, r.q[i - 1]?.answer, '').replace('class="tiles', `style="--i:${i}" class="tiles`)).join('')}</div><div class="chainH disp"><div>VISA GRANDINĖLĖ</div></div>`,
-  final: () => cut() + `<div class="credit">Muzika: ${songs.map(s => `„${esc(s.dataset.n)}“`).join(', ')} – Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, perkoduota</div><div class="fin"><a href="${SITE}pateikti.html" target="_blank" rel="noopener">Pateikti rezultatą</a><a href="${SITE}lyderiai.html" target="_blank" rel="noopener">Lyderių lentelė</a></div>`,
+  final: () => cut() + `<div class="credit">Muzika: ${songs.map(s => `„${esc(s.dataset.n)}“`).join(', ')} – Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, perkoduota</div>`,
 };
 function layout(el, s) {
   const c = $('.story', el); if (c) { const p = $('.panel', el); let f = 56; do { p.style.fontSize = c.style.fontSize = --f + 'px'; } while (f > 30 && p.offsetHeight > 940); }
@@ -1520,10 +1517,10 @@ async function pack(txt) {
   return txt.replace(re, p => packed[p]);
 }
 async function save() {
-  document.activeElement?.blur(); const src = fileText(), n = decodeURIComponent(location.pathname.split('/').pop()), name = !SITE || !n.endsWith('.html') ? 'galvadauzis.html' : n;
+  document.activeElement?.blur(); const src = fileText(), n = decodeURIComponent(location.pathname.split('/').pop()), name = hosted || !n.endsWith('.html') ? 'galvadauzis.html' : n;
   try {
     if (window.showSaveFilePicker) { fh ||= await showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML skaidrės', accept: { 'text/html': ['.html'] } }] }); msg('Įrašoma…'); const txt = await pack(src), w = await fh.createWritable(); await w.write(txt); await w.close(); msg('Įrašyta: ' + fh.name); }
-    else { msg('Ruošiama kopija…'); const txt = await pack(src), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/html' })); a.download = name; a.click(); msg(SITE ? 'Atsisiųsta nauja kopija – pakeisk ja senąjį failą.' : 'Kopija su tavo pakeitimais atsisiųsta.'); }
+    else { msg('Ruošiama kopija…'); const txt = await pack(src), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/html' })); a.download = name; a.click(); msg(hosted ? 'Kopija su tavo pakeitimais atsisiųsta.' : 'Atsisiųsta nauja kopija – pakeisk ja senąjį failą.'); }
     dirty = false; $('#save').textContent = 'Įrašyti į failą (Ctrl+S)';
   } catch (e) { if (e.name !== 'AbortError') { fh = null; msg('Įrašyti nepavyko: ' + e.message); } }
 }
